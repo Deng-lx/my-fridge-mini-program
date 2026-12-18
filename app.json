@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/fridge/fridge",
+    "pages/recipes/recipes",
+    "pages/records/records",
+    "pages/profile/profile",
+    "pages/index/index",
+    "pages/logs/logs"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "我的冰箱",
+    "navigationBarBackgroundColor": "#fff8ea",
+    "backgroundColor": "#fff8ea"
+  },
+  "tabBar": {
+    "color": "#8b715e",
+    "selectedColor": "#f07f5a",
+    "backgroundColor": "#fff8ea",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/fridge/fridge",
+        "text": "我的冰箱"
+      },
+      {
+        "pagePath": "pages/recipes/recipes",
+        "text": "今日菜谱"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "我的记录"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "本周统计"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
