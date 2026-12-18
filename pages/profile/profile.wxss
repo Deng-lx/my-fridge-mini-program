@@ -1,0 +1,87 @@
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  margin-top: 28rpx;
+}
+
+.stats,
+.panel {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.stat,
+.panel {
+  padding: 56rpx 54rpx 42rpx;
+}
+
+.stat-number {
+  color: #a87548;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 56rpx;
+  font-weight: 900;
+}
+
+.stat-label,
+.soft-text,
+.waste-line {
+  margin-top: 8rpx;
+  color: #8f6b49;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 26rpx;
+  line-height: 1.55;
+}
+
+.panel {
+  margin-top: 24rpx;
+  width: calc(100% + 44rpx);
+  margin-left: -22rpx;
+  margin-right: -22rpx;
+  padding-left: 76rpx;
+  padding-right: 76rpx;
+}
+
+.calorie-panel {
+  min-height: 390rpx;
+  padding-top: 82rpx;
+  padding-bottom: 104rpx;
+}
+
+.section-title {
+  color: #9b7046;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 32rpx;
+  font-weight: 850;
+}
+
+.calorie-total {
+  margin-top: 10rpx;
+  color: #a87548;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 34rpx;
+  font-weight: 850;
+}
+
+.calorie-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 22rpx;
+  margin-top: 22rpx;
+  color: #8f6b49;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 26rpx;
+  line-height: 1.45;
+}
+
+.calorie-line text:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calorie-line text:last-child {
+  flex: 0 0 auto;
+}

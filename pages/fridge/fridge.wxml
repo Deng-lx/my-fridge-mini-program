@@ -1,0 +1,180 @@
+<view class="page fridge-page">
+  <view class="title-row">
+    <view class="title">{{fridgeName}}</view>
+    <view class="name-link hand-pill-small" bindtap="openNameForm">
+      <image class="frame-img" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+      <text>点击此处为冰箱命名</text>
+    </view>
+  </view>
+  <view class="subtitle">把食材放进这台小冰箱，临期的菜会被悄悄顶到前面。</view>
+  <view wx:if="{{foods.length == 0}}" class="top-empty-note">冰箱还空着，先放进第一样食材吧</view>
+
+  <view class="fridge-stage">
+    <image class="fridge-art" src="/assets/fridge-empty-cutout.png" mode="widthFix" />
+
+    <view class="food-layer">
+      <view
+        wx:for="{{drawFoods}}"
+        wx:key="id"
+        class="draw-food food-{{item.kind}} pos-{{item.slot}}"
+      >
+        <view wx:if="{{item.kind == 'leaf'}}" class="leaf-food">
+          <view class="leaf leaf-one"></view>
+          <view class="leaf leaf-two"></view>
+          <view class="leaf-stem"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'tomato'}}" class="tomato-food">
+          <view class="tomato-crown"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'egg'}}" class="egg-food">
+          <view class="egg egg-one"></view>
+          <view class="egg egg-two"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'milk'}}" class="milk-food">
+          <view class="milk-label">milk</view>
+        </view>
+        <view wx:elif="{{item.kind == 'tofu'}}" class="tofu-food">豆</view>
+        <view wx:elif="{{item.kind == 'potato'}}" class="potato-food"></view>
+        <view wx:elif="{{item.kind == 'sprout'}}" class="sprout-food">
+          <view class="sprout sprout-one"></view>
+          <view class="sprout sprout-two"></view>
+          <view class="sprout sprout-three"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'meat'}}" class="meat-food">
+          <view class="meat-line meat-line-one"></view>
+          <view class="meat-line meat-line-two"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'chicken'}}" class="chicken-food"></view>
+        <view wx:elif="{{item.kind == 'sausage'}}" class="sausage-food">
+          <view class="sausage-tip sausage-left"></view>
+          <view class="sausage-tip sausage-right"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'cucumber'}}" class="cucumber-food"></view>
+        <view wx:elif="{{item.kind == 'eggplant'}}" class="eggplant-food">
+          <view class="eggplant-cap"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'bean'}}" class="bean-food">
+          <view class="bean-line bean-one"></view>
+          <view class="bean-line bean-two"></view>
+          <view class="bean-line bean-three"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'carrot'}}" class="carrot-food">
+          <view class="carrot-top"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'corn'}}" class="corn-food"></view>
+        <view wx:elif="{{item.kind == 'mushroom'}}" class="mushroom-food">
+          <view class="mushroom-cap"></view>
+          <view class="mushroom-stem"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'onion'}}" class="onion-food"></view>
+        <view wx:elif="{{item.kind == 'pepper'}}" class="pepper-food">
+          <view class="pepper-stem"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'broccoli'}}" class="broccoli-food">
+          <view class="broccoli-dot dot-one"></view>
+          <view class="broccoli-dot dot-two"></view>
+          <view class="broccoli-dot dot-three"></view>
+          <view class="broccoli-stem"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'radish'}}" class="radish-food">
+          <view class="radish-leaf"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'seafood'}}" class="seafood-food">
+          <view class="fish-tail"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'aromatic'}}" class="aromatic-food">
+          <view class="aromatic-line aromatic-one"></view>
+          <view class="aromatic-line aromatic-two"></view>
+          <view class="aromatic-line aromatic-three"></view>
+        </view>
+        <view wx:elif="{{item.kind == 'fruit'}}" class="fruit-food">
+          <view class="fruit-leaf"></view>
+        </view>
+        <view wx:else class="packet-food">{{item.shortName}}</view>
+      </view>
+    </view>
+
+    <view class="note-layer">
+      <view
+        wx:for="{{doorNotes}}"
+        wx:key="id"
+        class="door-note note-{{index}} {{item.status}}"
+      >
+        <text>{{item.name}}</text>
+        <text>{{item.days}}天</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="fridge-actions">
+    <view class="add-button hand-button" bindtap="toggleForm">
+      <image class="frame-img" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+      <text>+ 添加食材</text>
+    </view>
+    <view wx:if="{{foods.length > 0}}" class="clear-button hand-button" bindtap="clearFoods">
+      <image class="frame-img" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+      <text>清空冰箱</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showForm}}" class="form sketch-card">
+    <view class="field-frame">
+      <image class="frame-img" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+      <input placeholder-class="hand-placeholder" placeholder="食材名称，比如小白菜" value="{{form.name}}" bindinput="onNameInput" />
+    </view>
+    <view class="field-frame">
+      <image class="frame-img" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+      <input placeholder-class="hand-placeholder" placeholder="数量，比如1包、2个" value="{{form.amount}}" bindinput="onAmountInput" />
+    </view>
+    <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+      <view class="picker-line field-frame">
+        <image class="frame-img" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+        <text>放入日期：{{form.date}}</text>
+      </view>
+    </picker>
+    <view class="save-button hand-button" bindtap="addFood">
+      <image class="frame-img" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+      <text>放进冰箱</text>
+    </view>
+  </view>
+
+  <view wx:if="{{foods.length > 0}}" class="food-ledger">
+    <view class="ledger-title">冰箱清单</view>
+    <view wx:for="{{foods}}" wx:key="id" class="ledger-item">
+      <image class="frame-img" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+      <view class="ledger-text">
+        <text class="ledger-name">{{item.name}}</text>
+        <text class="ledger-meta">{{item.amount}}｜{{item.date}}</text>
+      </view>
+      <view class="tiny-minus" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="deleteFood">−</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showNameForm}}" class="name-mask">
+    <view class="name-dialog">
+      <image class="dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+      <view class="name-title">给冰箱起个名字</view>
+      <view class="field-frame name-field">
+        <image class="frame-img" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+        <input placeholder-class="hand-placeholder" placeholder="比如：土豆的小冰箱" value="{{nameDraft}}" bindinput="onNameDraftInput" />
+      </view>
+      <view class="name-actions">
+        <view class="cancel-name hand-button" bindtap="closeNameForm">
+          <image class="frame-img" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+          <text>取消</text>
+        </view>
+        <view class="confirm-name hand-button" bindtap="saveFridgeName">
+          <image class="frame-img" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+          <text>保存</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip hand-card">
+    <image class="dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+    <view class="tip-title">今日提醒</view>
+    <view wx:if="{{urgentFood}}">建议今天吃「{{urgentFood.name}}」，{{urgentFood.freshLabel}}一般 {{urgentFood.dangerDays}} 天内吃完，它已经放了 {{urgentFood.days}} 天啦。</view>
+    <view wx:else>目前没有特别着急的食材，可以慢慢安排。</view>
+  </view>
+</view>

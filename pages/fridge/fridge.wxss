@@ -1,0 +1,1046 @@
+.fridge-page {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(204, 220, 191, 0.32) 0 48rpx, transparent 50rpx),
+    radial-gradient(circle at 88% 14%, rgba(220, 213, 184, 0.36) 0 42rpx, transparent 44rpx),
+    #f8f3e9;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+}
+
+.title-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 18rpx;
+}
+
+.title-row .title {
+  color: #6f5e45;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 46rpx;
+  font-weight: 800;
+}
+
+.subtitle {
+  color: #9a8a70;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 27rpx;
+}
+
+.top-empty-note {
+  margin-top: 8rpx;
+  color: #b18a62;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+
+.name-link {
+  position: relative;
+  margin-bottom: 2rpx;
+  color: #a87548;
+  font-size: 20rpx;
+  line-height: 50rpx;
+  text-align: center;
+}
+
+.hand-pill-small {
+  width: 230rpx;
+  height: 54rpx;
+}
+
+.frame-img,
+.dialog-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.name-link text,
+.hand-button text,
+.picker-line text {
+  position: relative;
+  z-index: 1;
+}
+
+.fridge-stage {
+  position: relative;
+  width: 650rpx;
+  height: 720rpx;
+  margin: 0 auto 12rpx;
+}
+
+.fridge-art {
+  position: absolute;
+  left: 45rpx;
+  top: 0;
+  width: 560rpx;
+  filter: drop-shadow(0 20rpx 24rpx rgba(110, 101, 78, 0.08));
+}
+
+.food-layer,
+.note-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.draw-food {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  --turn: -3deg;
+  --food-scale: 0.78;
+  transform: rotate(var(--turn));
+  transform-origin: center bottom;
+}
+
+.draw-food > view {
+  transform: scale(var(--food-scale));
+  transform-origin: center bottom;
+}
+
+.food-leaf,
+.food-milk,
+.food-sprout,
+.food-aromatic,
+.food-bean {
+  --food-scale: 0.7;
+}
+
+.pos-2,
+.pos-5,
+.pos-8,
+.pos-9 {
+  --food-scale: 0.74;
+}
+
+.food-leaf.pos-2,
+.food-leaf.pos-5,
+.food-leaf.pos-8,
+.food-leaf.pos-9,
+.food-milk.pos-2,
+.food-milk.pos-5,
+.food-milk.pos-8,
+.food-milk.pos-9 {
+  --food-scale: 0.66;
+}
+
+.food-sausage,
+.food-cucumber,
+.food-eggplant,
+.food-bean,
+.food-aromatic,
+.food-carrot,
+.food-seafood {
+  --food-scale: 0.7;
+}
+
+.pos-0 {
+  left: 324rpx;
+  top: 192rpx;
+  --turn: -5deg;
+}
+
+.pos-1 {
+  left: 380rpx;
+  top: 192rpx;
+  --turn: 4deg;
+}
+
+.pos-2 {
+  left: 324rpx;
+  top: 256rpx;
+  --turn: -2deg;
+}
+
+.pos-3 {
+  left: 380rpx;
+  top: 256rpx;
+  --turn: 3deg;
+}
+
+.pos-4 {
+  left: 324rpx;
+  top: 328rpx;
+  --turn: -4deg;
+}
+
+.pos-5 {
+  left: 380rpx;
+  top: 328rpx;
+  --turn: 5deg;
+}
+
+.pos-6 {
+  left: 324rpx;
+  top: 388rpx;
+  --turn: -2deg;
+}
+
+.pos-7 {
+  left: 380rpx;
+  top: 388rpx;
+  --turn: 4deg;
+}
+
+.pos-8 {
+  left: 168rpx;
+  top: 168rpx;
+  --turn: -5deg;
+}
+
+.pos-9 {
+  left: 210rpx;
+  top: 168rpx;
+  --turn: 3deg;
+}
+
+.pos-10 {
+  left: 168rpx;
+  top: 254rpx;
+  --turn: -4deg;
+}
+
+.pos-11 {
+  left: 210rpx;
+  top: 254rpx;
+  --turn: 5deg;
+}
+
+.pos-12 {
+  left: 168rpx;
+  top: 324rpx;
+  --turn: 3deg;
+}
+
+.pos-13 {
+  left: 210rpx;
+  top: 324rpx;
+  --turn: -5deg;
+}
+
+.leaf-food {
+  position: relative;
+  width: 74rpx;
+  height: 82rpx;
+}
+
+.leaf {
+  position: absolute;
+  bottom: 14rpx;
+  width: 32rpx;
+  height: 60rpx;
+  border: 3rpx solid #4c5a48;
+  background: rgba(177, 207, 154, 0.82);
+  border-radius: 70% 20% 70% 28%;
+}
+
+.leaf-one {
+  left: 12rpx;
+  transform: rotate(-18deg);
+}
+
+.leaf-two {
+  left: 31rpx;
+  background: rgba(201, 220, 177, 0.86);
+  transform: rotate(18deg);
+}
+
+.leaf-stem {
+  position: absolute;
+  left: 35rpx;
+  bottom: 8rpx;
+  width: 4rpx;
+  height: 54rpx;
+  border-radius: 999rpx;
+  background: #4c5a48;
+  transform: rotate(2deg);
+  opacity: 0.8;
+}
+
+.tomato-food {
+  position: relative;
+  width: 54rpx;
+  height: 50rpx;
+  border: 3rpx solid #4c5147;
+  border-radius: 48% 52% 46% 54%;
+  background: rgba(211, 112, 89, 0.82);
+}
+
+.tomato-crown {
+  position: absolute;
+  left: 17rpx;
+  top: -13rpx;
+  width: 20rpx;
+  height: 18rpx;
+  border-left: 3rpx solid #61795a;
+  border-top: 3rpx solid #61795a;
+  transform: rotate(36deg);
+}
+
+.egg-food {
+  position: relative;
+  width: 74rpx;
+  height: 52rpx;
+}
+
+.egg {
+  position: absolute;
+  bottom: 0;
+  width: 32rpx;
+  height: 44rpx;
+  border: 3rpx solid #4c5147;
+  border-radius: 50% 50% 46% 46%;
+  background: rgba(249, 231, 181, 0.9);
+}
+
+.egg-one {
+  left: 8rpx;
+  transform: rotate(-7deg);
+}
+
+.egg-two {
+  left: 34rpx;
+  background: rgba(255, 241, 204, 0.9);
+  transform: rotate(5deg);
+}
+
+.milk-food {
+  position: relative;
+  box-sizing: border-box;
+  width: 42rpx;
+  height: 72rpx;
+  padding-top: 28rpx;
+  border: 3rpx solid #4c5147;
+  border-radius: 8rpx 8rpx 6rpx 6rpx;
+  background: rgba(230, 241, 238, 0.88);
+  text-align: center;
+}
+
+.milk-food::before {
+  content: "";
+  position: absolute;
+  left: 7rpx;
+  top: -8rpx;
+  width: 28rpx;
+  height: 16rpx;
+  border: 3rpx solid #4c5147;
+  border-bottom: 0;
+  border-radius: 8rpx 8rpx 0 0;
+  background: rgba(230, 241, 238, 0.88);
+}
+
+.milk-label {
+  color: #78918a;
+  font-size: 14rpx;
+  line-height: 18rpx;
+}
+
+.tofu-food,
+.packet-food {
+  box-sizing: border-box;
+  width: 58rpx;
+  height: 42rpx;
+  padding-top: 8rpx;
+  border: 3rpx solid #4c5147;
+  border-radius: 10rpx 8rpx 12rpx 7rpx;
+  background: rgba(255, 248, 222, 0.9);
+  color: #6b6757;
+  text-align: center;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.potato-food {
+  width: 52rpx;
+  height: 42rpx;
+  border: 3rpx solid #4c5147;
+  border-radius: 48% 52% 44% 56%;
+  background: rgba(202, 174, 118, 0.82);
+}
+
+.sprout-food {
+  position: relative;
+  width: 68rpx;
+  height: 54rpx;
+}
+
+.sprout {
+  position: absolute;
+  bottom: 4rpx;
+  width: 30rpx;
+  height: 36rpx;
+  border-left: 3rpx solid #597057;
+  border-bottom: 3rpx solid #597057;
+  border-radius: 0 0 0 28rpx;
+}
+
+.sprout::after {
+  content: "";
+  position: absolute;
+  right: -18rpx;
+  top: -4rpx;
+  width: 22rpx;
+  height: 15rpx;
+  border: 3rpx solid #597057;
+  border-radius: 70% 30% 70% 30%;
+  background: rgba(207, 224, 182, 0.82);
+  transform: rotate(-18deg);
+}
+
+.sprout-one {
+  left: 8rpx;
+  transform: rotate(-12deg);
+}
+
+.sprout-two {
+  left: 26rpx;
+  height: 42rpx;
+  transform: rotate(6deg);
+}
+
+.sprout-three {
+  left: 44rpx;
+  height: 32rpx;
+  transform: rotate(14deg);
+}
+
+.meat-food {
+  position: relative;
+  width: 58rpx;
+  height: 38rpx;
+  border: 3rpx solid #5a4941;
+  border-radius: 50% 42% 46% 54%;
+  background: rgba(205, 112, 94, 0.78);
+}
+
+.meat-line {
+  position: absolute;
+  height: 3rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 229, 202, 0.82);
+}
+
+.meat-line-one {
+  left: 12rpx;
+  top: 12rpx;
+  width: 30rpx;
+  transform: rotate(-12deg);
+}
+
+.meat-line-two {
+  left: 18rpx;
+  top: 23rpx;
+  width: 28rpx;
+  transform: rotate(10deg);
+}
+
+.chicken-food {
+  width: 54rpx;
+  height: 38rpx;
+  border: 3rpx solid #5a4941;
+  border-radius: 48% 54% 42% 58%;
+  background: rgba(238, 196, 150, 0.82);
+}
+
+.sausage-food,
+.cucumber-food,
+.eggplant-food,
+.bean-food,
+.aromatic-food {
+  position: relative;
+  width: 70rpx;
+  height: 24rpx;
+}
+
+.sausage-food {
+  border: 3rpx solid #5a4941;
+  border-radius: 999rpx;
+  background: rgba(204, 104, 82, 0.84);
+}
+
+.sausage-tip {
+  position: absolute;
+  top: 8rpx;
+  width: 9rpx;
+  height: 9rpx;
+  border-radius: 50%;
+  background: rgba(255, 223, 195, 0.78);
+}
+
+.sausage-left {
+  left: 8rpx;
+}
+
+.sausage-right {
+  right: 8rpx;
+}
+
+.cucumber-food {
+  border: 3rpx solid #4f6a45;
+  border-radius: 999rpx;
+  background: rgba(137, 174, 105, 0.85);
+}
+
+.cucumber-food::after {
+  content: "";
+  position: absolute;
+  left: 16rpx;
+  top: 8rpx;
+  width: 38rpx;
+  height: 3rpx;
+  border-radius: 999rpx;
+  background: rgba(231, 240, 202, 0.66);
+}
+
+.eggplant-food {
+  border: 3rpx solid #4f4459;
+  border-radius: 999rpx 70% 70% 999rpx;
+  background: rgba(128, 99, 150, 0.84);
+}
+
+.eggplant-cap {
+  position: absolute;
+  left: -7rpx;
+  top: 5rpx;
+  width: 16rpx;
+  height: 12rpx;
+  border-left: 3rpx solid #5c7651;
+  border-top: 3rpx solid #5c7651;
+  transform: rotate(-22deg);
+}
+
+.bean-line,
+.aromatic-line {
+  position: absolute;
+  left: 4rpx;
+  width: 62rpx;
+  height: 5rpx;
+  border-radius: 999rpx;
+  background: rgba(112, 160, 91, 0.85);
+  border: 2rpx solid #506947;
+}
+
+.bean-one,
+.aromatic-one {
+  top: 2rpx;
+  transform: rotate(-8deg);
+}
+
+.bean-two,
+.aromatic-two {
+  top: 12rpx;
+  transform: rotate(4deg);
+}
+
+.bean-three,
+.aromatic-three {
+  top: 22rpx;
+  transform: rotate(-3deg);
+}
+
+.aromatic-line {
+  background: rgba(166, 195, 126, 0.82);
+}
+
+.carrot-food {
+  position: relative;
+  width: 58rpx;
+  height: 24rpx;
+  border: 3rpx solid #7b5940;
+  border-radius: 999rpx 45% 45% 999rpx;
+  background: rgba(228, 138, 72, 0.86);
+}
+
+.carrot-top {
+  position: absolute;
+  right: -8rpx;
+  top: 3rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-left: 3rpx solid #5c7651;
+  border-top: 3rpx solid #5c7651;
+  transform: rotate(34deg);
+}
+
+.corn-food {
+  width: 52rpx;
+  height: 30rpx;
+  border: 3rpx solid #6d6140;
+  border-radius: 999rpx;
+  background: rgba(235, 196, 91, 0.88);
+}
+
+.mushroom-food {
+  position: relative;
+  width: 54rpx;
+  height: 44rpx;
+}
+
+.mushroom-cap {
+  position: absolute;
+  left: 4rpx;
+  top: 4rpx;
+  width: 46rpx;
+  height: 24rpx;
+  border: 3rpx solid #5a4941;
+  border-radius: 50% 50% 35% 35%;
+  background: rgba(203, 162, 117, 0.82);
+}
+
+.mushroom-stem {
+  position: absolute;
+  left: 20rpx;
+  top: 24rpx;
+  width: 18rpx;
+  height: 20rpx;
+  border: 3rpx solid #5a4941;
+  border-radius: 8rpx;
+  background: rgba(248, 236, 204, 0.88);
+}
+
+.onion-food,
+.fruit-food {
+  position: relative;
+  width: 42rpx;
+  height: 42rpx;
+  border: 3rpx solid #5a4941;
+  border-radius: 50%;
+}
+
+.onion-food {
+  background: rgba(183, 133, 164, 0.82);
+}
+
+.fruit-food {
+  background: rgba(223, 128, 91, 0.84);
+}
+
+.fruit-leaf {
+  position: absolute;
+  right: 5rpx;
+  top: -9rpx;
+  width: 16rpx;
+  height: 12rpx;
+  border: 3rpx solid #607a56;
+  border-radius: 70% 30% 70% 30%;
+  background: rgba(164, 191, 133, 0.8);
+  transform: rotate(-24deg);
+}
+
+.pepper-food {
+  position: relative;
+  width: 38rpx;
+  height: 50rpx;
+  border: 3rpx solid #506947;
+  border-radius: 50% 50% 45% 45%;
+  background: rgba(113, 164, 88, 0.84);
+}
+
+.pepper-stem {
+  position: absolute;
+  left: 14rpx;
+  top: -10rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-left: 3rpx solid #506947;
+  border-top: 3rpx solid #506947;
+  transform: rotate(20deg);
+}
+
+.broccoli-food {
+  position: relative;
+  width: 54rpx;
+  height: 50rpx;
+}
+
+.broccoli-dot {
+  position: absolute;
+  border: 3rpx solid #506947;
+  border-radius: 50%;
+  background: rgba(111, 165, 99, 0.86);
+}
+
+.dot-one {
+  left: 4rpx;
+  top: 10rpx;
+  width: 25rpx;
+  height: 25rpx;
+}
+
+.dot-two {
+  left: 20rpx;
+  top: 2rpx;
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.dot-three {
+  left: 28rpx;
+  top: 18rpx;
+  width: 22rpx;
+  height: 22rpx;
+}
+
+.broccoli-stem {
+  position: absolute;
+  left: 23rpx;
+  bottom: 1rpx;
+  width: 10rpx;
+  height: 20rpx;
+  border: 3rpx solid #506947;
+  background: rgba(175, 197, 130, 0.8);
+}
+
+.radish-food {
+  position: relative;
+  width: 54rpx;
+  height: 30rpx;
+  border: 3rpx solid #6d6140;
+  border-radius: 999rpx 45% 45% 999rpx;
+  background: rgba(244, 235, 205, 0.9);
+}
+
+.radish-leaf {
+  position: absolute;
+  right: -7rpx;
+  top: 6rpx;
+  width: 16rpx;
+  height: 14rpx;
+  border-left: 3rpx solid #607a56;
+  border-top: 3rpx solid #607a56;
+  transform: rotate(32deg);
+}
+
+.seafood-food {
+  position: relative;
+  width: 58rpx;
+  height: 32rpx;
+  border: 3rpx solid #4e6270;
+  border-radius: 55% 45% 45% 55%;
+  background: rgba(160, 194, 204, 0.82);
+}
+
+.fish-tail {
+  position: absolute;
+  right: -13rpx;
+  top: 6rpx;
+  width: 16rpx;
+  height: 18rpx;
+  border-left: 3rpx solid #4e6270;
+  border-top: 3rpx solid #4e6270;
+  transform: rotate(45deg);
+}
+
+.door-note {
+  position: absolute;
+  left: 320rpx;
+  top: 502rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 106rpx;
+  height: 78rpx;
+  border: 2rpx solid rgba(78, 76, 65, 0.78);
+  border-radius: 8rpx 7rpx 10rpx 6rpx;
+  background: rgba(255, 246, 207, 0.88);
+  color: #a87548;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 23rpx;
+  line-height: 1.2;
+  transform: rotate(-4deg);
+  box-shadow: 5rpx 7rpx 10rpx rgba(137, 128, 102, 0.12);
+}
+
+.door-note::before {
+  content: "";
+  position: absolute;
+  top: 8rpx;
+  left: 42rpx;
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: rgba(184, 114, 92, 0.8);
+}
+
+.door-note text:first-child {
+  margin-top: 12rpx;
+  max-width: 92rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.note-1 {
+  left: 426rpx;
+  top: 520rpx;
+  transform: rotate(5deg);
+  background: rgba(226, 238, 210, 0.9);
+}
+
+.note-2 {
+  left: 368rpx;
+  top: 574rpx;
+  transform: rotate(2deg);
+  background: rgba(235, 241, 237, 0.9);
+}
+
+.door-note.warning {
+  background: rgba(255, 236, 169, 0.9);
+}
+
+.door-note.danger {
+  background: rgba(244, 206, 190, 0.9);
+}
+
+.fridge-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18rpx;
+  margin: 0 auto 28rpx;
+}
+
+.add-button,
+.clear-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 248rpx;
+  height: 92rpx;
+  color: #a87548;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.clear-button {
+  width: 220rpx;
+  color: #9b7046;
+}
+
+.form {
+  position: relative;
+  padding: 10rpx 20rpx 24rpx;
+  margin-bottom: 28rpx;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.field-frame {
+  position: relative;
+  box-sizing: border-box;
+  height: 100rpx;
+  margin-bottom: 22rpx;
+}
+
+.form input,
+.name-dialog input,
+.picker-line text {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100rpx;
+  padding: 0 70rpx;
+  color: #a87548;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 27rpx;
+  line-height: 100rpx;
+}
+
+.hand-placeholder {
+  color: rgba(168, 117, 72, 0.55);
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+}
+
+.picker-line {
+  line-height: 100rpx;
+}
+
+.save-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 250rpx;
+  height: 88rpx;
+  margin: 0 auto;
+  color: #a87548;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.food-ledger {
+  margin: 24rpx 0 18rpx;
+}
+
+.ledger-title {
+  margin: 0 0 14rpx 12rpx;
+  color: #9b7046;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 32rpx;
+  font-weight: 850;
+}
+
+.ledger-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 94rpx;
+  box-sizing: border-box;
+  margin-bottom: 16rpx;
+  padding: 0 52rpx 0 56rpx;
+  color: #9b7046;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+}
+
+.ledger-text {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+}
+
+.ledger-name {
+  flex: 0 1 auto;
+  max-width: 250rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 29rpx;
+  font-weight: 850;
+}
+
+.ledger-meta {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #a87548;
+  font-size: 24rpx;
+}
+
+.tiny-minus {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38rpx;
+  height: 38rpx;
+  box-sizing: border-box;
+  border: 3rpx solid #b27a4c;
+  border-radius: 50%;
+  color: #b27a4c;
+  background: rgba(255, 249, 235, 0.82);
+  font-size: 31rpx;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-weight: 900;
+  line-height: 32rpx;
+}
+
+.name-mask {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  background: rgba(68, 66, 55, 0.22);
+}
+
+.name-dialog {
+  position: relative;
+  box-sizing: border-box;
+  width: 620rpx;
+  min-height: 360rpx;
+  padding: 76rpx 64rpx 58rpx;
+  background: transparent;
+}
+
+.name-title {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 20rpx;
+  color: #9b7046;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 34rpx;
+  font-weight: 800;
+  text-align: center;
+}
+
+.name-field {
+  margin-bottom: 0;
+}
+
+.name-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 18rpx;
+  margin-top: 28rpx;
+}
+
+.cancel-name,
+.confirm-name {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 88rpx;
+  color: #a87548;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.tip {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 214rpx;
+  padding: 68rpx 78rpx 66rpx;
+  color: #8f6b49;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 27rpx;
+  line-height: 1.55;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.tip-title {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 12rpx;
+  color: #9b7046;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.tip view {
+  position: relative;
+  z-index: 1;
+}

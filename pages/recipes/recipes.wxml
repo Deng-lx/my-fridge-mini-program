@@ -1,0 +1,108 @@
+<view class="page recipes-page">
+  <view class="title">今日菜谱</view>
+  <view class="subtitle">先定今天吃几道，再慢慢挑一个顺眼的菜单。</view>
+
+  <view class="meal-tabs">
+    <view
+      wx:for="{{mealOptions}}"
+      wx:key="label"
+      data-index="{{index}}"
+      class="meal-tab {{activeMealIndex == index ? 'active' : ''}}"
+      bindtap="chooseMeal"
+    >
+      <image class="hand-frame" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showCustomMeal}}" class="custom-meal hand-card">
+    <image class="hand-dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+    <view class="hand-card-content">
+      <view class="section-title">自己定菜单</view>
+      <view class="step-row">
+        <text>菜</text>
+        <view class="step-button" data-step="-1" bindtap="changeCustomDishes">-</view>
+        <view class="step-number">{{customDishes}}</view>
+        <view class="step-button" data-step="1" bindtap="changeCustomDishes">+</view>
+      </view>
+      <view class="step-row">
+        <text>汤</text>
+        <view class="step-button" data-step="-1" bindtap="changeCustomSoups">-</view>
+        <view class="step-number">{{customSoups}}</view>
+        <view class="step-button" data-step="1" bindtap="changeCustomSoups">+</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="choice hand-card" bindtap="recommendFromFridge">
+    <image class="hand-dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+    <view class="hand-card-content">
+      <view class="choice-title">根据冰箱菜推荐</view>
+      <view class="choice-desc">优先安排快坏的食材，尽量不买新菜。</view>
+    </view>
+  </view>
+
+  <view class="choice hand-card" bindtap="showIngredientPicker">
+    <image class="hand-dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+    <view class="hand-card-content">
+      <view class="choice-title">点食材推荐</view>
+      <view class="choice-desc">你指定食材，也可以选择要不要顺手买点新菜。</view>
+    </view>
+  </view>
+
+  <view class="choice hand-card takeaway" bindtap="recommendTakeaway">
+    <image class="hand-dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+    <view class="hand-card-content">
+      <view class="choice-title">点外卖推荐</view>
+      <view class="choice-desc">给今天不想做饭的你留一张逃跑小纸条。</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showPicker}}" class="picker-box hand-card">
+    <image class="hand-dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+    <view class="hand-card-content">
+      <view class="section-title">选择食材</view>
+      <scroll-view class="food-checks" scroll-y="true">
+        <checkbox-group bindchange="onPickFoods">
+          <label wx:for="{{foods}}" wx:key="id" class="check-line">
+            <checkbox value="{{item.name}}" color="#a87548" />
+            <text>{{item.name}}</text>
+          </label>
+        </checkbox-group>
+      </scroll-view>
+
+      <view wx:if="{{foods.length == 0}}" class="empty-tip">冰箱还空着，可以先去“我的冰箱”放几样食材。</view>
+
+      <view class="shopping-line">
+        <view>
+          <view class="mini-title">是否买入新的菜</view>
+          <view class="choice-desc">打开后，系统会在方案里直接写出建议补买什么。</view>
+        </view>
+        <switch color="#a87548" checked="{{allowShopping}}" bindchange="toggleShopping" />
+      </view>
+
+      <view class="make-button hand-action" bindtap="recommendFromPicked">
+        <image class="hand-frame" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+        <text>生成几个推荐</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{resultTitle}}" class="result-title">{{resultTitle}}</view>
+
+  <view wx:for="{{menus}}" wx:key="title" class="result hand-card {{item.sizeClass}}">
+    <image class="hand-dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+    <view class="hand-card-content">
+      <view class="section-title">{{item.title}}</view>
+      <view class="menu-items">
+        <view wx:for="{{item.items}}" wx:for-item="dish" wx:key="name" class="dish-line">
+          <text class="dish-dot">{{dish.type == 'soup' ? '汤' : '菜'}}</text>
+          <text class="dish-name">{{dish.name}}</text>
+        </view>
+      </view>
+      <view class="reason">原材料：{{item.ingredientsText}}</view>
+      <view class="reason">还需买：{{item.shoppingText}}</view>
+      <view class="reason soft">{{item.reason}}</view>
+    </view>
+  </view>
+</view>

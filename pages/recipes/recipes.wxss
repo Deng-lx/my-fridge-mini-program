@@ -1,0 +1,236 @@
+.recipes-page {
+  padding-bottom: 150rpx;
+}
+
+.meal-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+  margin-top: 24rpx;
+}
+
+.meal-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 74rpx;
+  color: #9b7046;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 24rpx;
+  font-weight: 750;
+}
+
+.meal-tab text {
+  position: relative;
+  z-index: 1;
+}
+
+.meal-tab.active {
+  color: #7f5635;
+  transform: rotate(-1deg);
+}
+
+.meal-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 26rpx;
+  right: 26rpx;
+  bottom: 18rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: rgba(203, 170, 112, 0.35);
+}
+
+.choice,
+.custom-meal {
+  margin-top: 24rpx;
+  padding: 58rpx 70rpx 46rpx;
+}
+
+.picker-box {
+  margin-top: 28rpx;
+  min-height: 760rpx;
+  padding: 96rpx 84rpx 92rpx;
+  border: 4rpx solid rgba(158, 112, 73, 0.58);
+  border-radius: 42rpx 34rpx 46rpx 38rpx;
+  background: rgba(255, 249, 236, 0.72);
+  box-shadow: 8rpx 10rpx 0 rgba(199, 168, 128, 0.18);
+}
+
+.result {
+  margin-top: 28rpx;
+  min-height: 430rpx;
+  padding: 82rpx 82rpx 88rpx;
+  border: 4rpx solid rgba(158, 112, 73, 0.58);
+  border-radius: 42rpx 34rpx 46rpx 38rpx;
+  background: rgba(255, 249, 236, 0.72);
+  box-shadow: 8rpx 10rpx 0 rgba(199, 168, 128, 0.18);
+}
+
+.picker-box .hand-dialog-bg,
+.result .hand-dialog-bg {
+  display: none;
+}
+
+.result.menu-medium {
+  min-height: 600rpx;
+}
+
+.result.menu-large {
+  min-height: 760rpx;
+  padding-bottom: 132rpx;
+}
+
+.choice-title,
+.section-title,
+.result-title,
+.mini-title {
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-weight: 850;
+  color: #9b7046;
+}
+
+.choice-title,
+.section-title {
+  font-size: 32rpx;
+}
+
+.result-title {
+  margin: 40rpx 12rpx 8rpx;
+  font-size: 34rpx;
+}
+
+.mini-title {
+  font-size: 27rpx;
+}
+
+.step-row {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  min-height: 76rpx;
+  color: #8f6b49;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 29rpx;
+}
+
+.step-row text {
+  width: 58rpx;
+  font-weight: 800;
+}
+
+.step-button,
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9b7046;
+  border: 2rpx solid rgba(168, 117, 72, 0.56);
+  background: rgba(255, 246, 222, 0.72);
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+}
+
+.step-button {
+  width: 54rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.step-number {
+  min-width: 70rpx;
+  height: 48rpx;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.choice-desc,
+.reason,
+.empty-tip {
+  margin-top: 12rpx;
+  color: #8f6b49;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 27rpx;
+  line-height: 1.55;
+}
+
+.check-line {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-height: 64rpx;
+  color: #8f6b49;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  font-size: 28rpx;
+}
+
+.food-checks {
+  display: block;
+  max-height: 440rpx;
+  margin-top: 18rpx;
+  padding-bottom: 12rpx;
+  overflow-y: auto;
+}
+
+.shopping-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-top: 26rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx dashed rgba(168, 117, 72, 0.26);
+}
+
+.make-button {
+  width: 300rpx;
+  margin: 28rpx auto 0;
+}
+
+.menu-items {
+  margin-top: 22rpx;
+  margin-bottom: 20rpx;
+}
+
+.dish-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  min-height: 60rpx;
+  color: #a87548;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+}
+
+.dish-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 46rpx;
+  height: 38rpx;
+  margin-top: 6rpx;
+  border: 2rpx solid rgba(168, 117, 72, 0.62);
+  border-radius: 50%;
+  background: rgba(255, 246, 222, 0.72);
+  font-size: 21rpx;
+}
+
+.dish-name {
+  flex: 1;
+  font-size: 31rpx;
+  font-weight: 850;
+  line-height: 1.4;
+}
+
+.result .reason {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  line-height: 1.55;
+}
+
+.reason.soft {
+  color: rgba(143, 107, 73, 0.74);
+}

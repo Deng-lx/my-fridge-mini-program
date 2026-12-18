@@ -1,0 +1,83 @@
+<view class="page">
+  <view class="title">我的记录</view>
+  <view class="subtitle">记一下今天吃了什么。</view>
+
+  <view class="form">
+    <view class="hand-field">
+      <image class="hand-frame" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+      <input placeholder-class="hand-placeholder" placeholder="今天吃了什么，比如蒜蓉小白菜" value="{{dish}}" bindinput="onDishInput" />
+    </view>
+    <view class="consume-card hand-card">
+      <image class="hand-dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+      <view class="hand-card-content">
+        <view class="section-title">消耗食材</view>
+        <checkbox-group class="food-grid" bindchange="onFoodChange">
+          <label wx:for="{{foods}}" wx:key="name" class="food-choice">
+            <checkbox value="{{item.name}}" checked="{{item.checked}}" color="#b27a4c" />
+            <text>{{item.name}}</text>
+          </label>
+        </checkbox-group>
+        <view wx:if="{{foods.length == 0}}" class="empty small-empty">冰箱还空着，先去放点食材吧。</view>
+      </view>
+    </view>
+
+    <view wx:if="{{selectedUsages.length > 0}}" class="usage-list">
+      <view wx:for="{{selectedUsages}}" wx:key="name" class="usage-row">
+        <view class="usage-name">{{item.name}}</view>
+        <view class="usage-field hand-field">
+          <image class="hand-frame" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+          <input data-name="{{item.name}}" placeholder-class="hand-placeholder" placeholder="用了多少，比如半包、1个" value="{{item.amount}}" bindinput="onUsageInput" />
+        </view>
+      </view>
+    </view>
+
+    <view class="extra-section">
+      <view wx:for="{{extraUsages}}" wx:key="id" class="extra-row">
+        <view class="extra-title">
+          <text>新买食材</text>
+          <view class="tiny-minus" data-id="{{item.id}}" bindtap="removeExtraFood">−</view>
+        </view>
+        <view class="extra-fields">
+          <view class="extra-name hand-field">
+            <image class="hand-frame" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+            <input data-id="{{item.id}}" placeholder-class="hand-placeholder" placeholder="比如牛肉" value="{{item.name}}" bindinput="onExtraNameInput" />
+          </view>
+          <view class="extra-amount hand-field">
+            <image class="hand-frame" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+            <input data-id="{{item.id}}" placeholder-class="hand-placeholder" placeholder="比如300g" value="{{item.amount}}" bindinput="onExtraAmountInput" />
+          </view>
+        </view>
+        <view class="keep-row">
+          <text>剩下放进冰箱</text>
+          <switch data-id="{{item.id}}" checked="{{item.saveToFridge}}" color="#b27a4c" bindchange="onExtraSaveChange" />
+        </view>
+        <view wx:if="{{item.saveToFridge}}" class="remaining-field hand-field">
+          <image class="hand-frame" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+          <input data-id="{{item.id}}" placeholder-class="hand-placeholder" placeholder="剩下多少，比如200g" value="{{item.remainingAmount}}" bindinput="onExtraRemainingInput" />
+        </view>
+      </view>
+      <view class="add-extra hand-action" bindtap="addExtraFood">
+        <image class="hand-frame" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+        <text>+ 新买食材</text>
+      </view>
+    </view>
+
+    <view class="save-button hand-action" bindtap="saveRecord">
+      <image class="hand-frame" src="/assets/hand-pill-paper-brown.png" mode="scaleToFill" />
+      <text>记录今天</text>
+    </view>
+  </view>
+
+  <view class="history-title">最近记录</view>
+  <view wx:for="{{records}}" wx:key="id" class="record hand-card">
+    <image class="hand-dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+    <view class="hand-card-content">
+      <view class="record-head">
+        <view class="record-dish">{{item.dish}}</view>
+        <view class="tiny-minus record-minus" data-id="{{item.id}}" bindtap="deleteRecord">−</view>
+      </view>
+      <view class="record-meta">{{item.usedText}}｜{{item.date}}</view>
+    </view>
+  </view>
+  <view wx:if="{{records.length == 0}}" class="empty">还没有记录，今晚吃完来补一笔。</view>
+</view>

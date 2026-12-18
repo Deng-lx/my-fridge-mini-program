@@ -1,0 +1,47 @@
+<view class="page profile-page">
+  <view class="title">本周统计</view>
+  <view class="subtitle">先做一个轻量统计，等记录多了以后就会越来越准。</view>
+
+  <view class="stats">
+    <view class="stat hand-card">
+      <image class="hand-dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+      <view class="hand-card-content">
+        <view class="stat-number">{{wasteCount}}</view>
+        <view class="stat-label">可能浪费食材</view>
+      </view>
+    </view>
+    <view class="stat hand-card">
+      <image class="hand-dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+      <view class="hand-card-content">
+        <view class="stat-number">{{recordCount}}</view>
+        <view class="stat-label">本周饮食记录</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel hand-card">
+    <image class="hand-dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+    <view class="hand-card-content">
+      <view class="section-title">本周提醒</view>
+      <view wx:if="{{wasteFoods.length}}">
+        <view wx:for="{{wasteFoods}}" wx:key="id" class="waste-line">{{item.name}} 已放 {{item.days}} 天，建议尽快吃掉。</view>
+      </view>
+      <view wx:else class="soft-text">目前没有明显浪费风险，冰箱状态不错。</view>
+    </view>
+  </view>
+
+  <view class="panel calorie-panel hand-card">
+    <image class="hand-dialog-bg" src="/assets/hand-dialog-brown.png" mode="scaleToFill" />
+    <view class="hand-card-content">
+      <view class="section-title">大卡粗估</view>
+      <view class="calorie-total">本周约 {{calories}} 大卡</view>
+      <view wx:if="{{calorieDetails.length}}">
+        <view wx:for="{{calorieDetails}}" wx:key="id" class="calorie-line">
+          <text>{{item.dish}}</text>
+          <text>{{item.calories}} 大卡</text>
+        </view>
+      </view>
+      <view wx:else class="soft-text">这周还没有饮食记录。</view>
+    </view>
+  </view>
+</view>
